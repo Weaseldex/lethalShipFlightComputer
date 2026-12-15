@@ -130,7 +130,7 @@ local function main()
         commandInput = commandInput:lower()
         local commandTable = strings.split(commandInput," ")
 
-        autocompletedCommand = completion.choice(commandTable[1],{
+        local autocompletedCommand = completion.choice(commandTable[1],{
             "help",
             "other",
             "travel"

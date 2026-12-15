@@ -47,7 +47,7 @@ local lines = lines_from(file)
 ]]
 
 rednet.open("top")
-monitor.setTextColour(colors.green)
+term.setTextColour(colors.green)
 
 local function startup()
     term.clear()

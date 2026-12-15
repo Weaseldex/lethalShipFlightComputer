@@ -174,7 +174,7 @@ local commandVersion = 1
 
 local function hover(myVersion)
     local targetY = 250
-    local hoverOutput = 13
+    local hoverOutput = 8
     local kp = 0.15 -- altitude error gain
     local kv = 2 --vertical speed correction gain
     local maxDesiredVelocity = 3 --max Desired Velocity

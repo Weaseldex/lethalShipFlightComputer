@@ -60,6 +60,11 @@ local function startup()
     print("Happy "..day.."!")
     print()
     print("Type \"Help\" for a list of commands.")
+    print()
+    print()
+    print()
+    print()
+
 end
 
 local function help()
@@ -126,7 +131,7 @@ scan
 
 local function main()
     while true do
-        local commandInput = io.input(io.stdin)
+        local commandInput = read()
         commandInput = commandInput:lower()
         local commandTable = strings.split(commandInput," ")
 

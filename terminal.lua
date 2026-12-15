@@ -138,7 +138,6 @@ local function main()
         }
 
         local commandInput = read(nil, nil, function(text) return completion.choice(text,possibleCommands) end)
-        print(commandInput)
         commandInput = commandInput:lower()
         local commandTable = strings.split(commandInput," ")
 
@@ -153,6 +152,8 @@ local function main()
             else
                 travel(commandTable[2])
             end
+        else
+            print("\""..commandTable[1].."\" is not a registered command. Please try again.")
         end
     end
 end

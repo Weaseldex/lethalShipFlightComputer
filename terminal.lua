@@ -136,17 +136,18 @@ local function main()
             "other",
             "travel"
         }
-        
+
         local commandInput = read(nil, nil, function(text) return completion.choice(text,possibleCommands) end)
+        print(commandInput)
         commandInput = commandInput:lower()
         local commandTable = strings.split(commandInput," ")
 
 
-        if autocompletedCommand == "help" then
+        if commandTable[1] == "help" then
             help()
-        elseif autocompletedCommand == "other" then
+        elseif commandTable[1] == "other" then
         
-        elseif autocompletedCommand == "travel" then
+        elseif commandTable[1] == "travel" then
             if #commandTable > 2 then
                 travel(commandTable[2]..commandTable[3])
             else

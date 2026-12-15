@@ -246,7 +246,7 @@ local function launch(myVersion)
     setDocked(false)
     setXThrust(0)
     setZThrust(5)
-    setThrottle(15)
+    setThrottle(10)
     while commandVersion == myVersion do
         sleep(0.2)
         if getPosition().y > 160 then
@@ -261,7 +261,7 @@ local function land(myVersion)
     setDocked(true)
     setXThrust(0)
     setZThrust(-8)
-    setThrottle(10)
+    setThrottle(4)
     local currentPos = getPosition()
     local previousPos = vector.new(0,0,0)
 

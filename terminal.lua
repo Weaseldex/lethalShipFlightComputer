@@ -17,6 +17,9 @@ scan
 
 ]]
 
+local strings = require "cc.strings"
+local completion = require "cc.completion"
+
 -- see if the file exists
 local function file_exists(file)
   local f = io.open(file, "rb")
@@ -43,6 +46,7 @@ local lines = lines_from(file)
 
 ]]
 
+rednet.open("top")
 monitor.setTextColour(colors.green)
 
 local function startup()
@@ -54,6 +58,8 @@ local function startup()
 
     local day = os.date("%A")--this returns the weekday, ex. Monday, Tuesday, Wednesday
     print("Happy "..day.."!")
+    print()
+    print("Type \"Help\" for a list of commands.")
 end
 
 local function help()
@@ -75,4 +81,73 @@ local function help()
     print()
 end
 
+local function replaceString(str, deliminator)
+    local strList = strings.split(str, deliminator)
+    
+    local completeString = ""
+    for i,v in pairs(strList) do
+        completeString = completeString + v
+    end
+    return completeString
+end
+
+local function travel(textInput)
+    textInput = replaceString(textInput," ")
+    
+    local coordinateList = strings.split(textInput,",")
+    if #coordinateList < 2 then
+        print("Error: Please input an x and z coordinate ex: 'x,z'")
+    elseif #coordinateList > 2 then
+        print("Error: Y coordinates not accepted, only x and z coordinates, please use 2 numbers ex 'x,z'")
+    end
+
+    rednet.broadcast(coordinateList[1]..","..coordinateList[2],"travel")--signal to flight computer
+    print("Coordinates accepted. Routing request transmitted.")
+end
+
+--[[Terminal:
+
+Commands:
+
+help
+other
+bestiary
+sigurd
+moons
+store
+storage
+eject
+view monitor
+switch playername
+transmit message
+scan
+
+]]
+
+local function main()
+    while true do
+        local commandInput = io.input(io.stdin)
+        commandInput = commandInput:lower()
+        local commandTable = strings.split(commandInput," ")
+
+        autocompletedCommand = completion.choice(commandTable[1],{
+            "help",
+            "other",
+            "travel"
+        })
+
+        if autocompletedCommand == "help" then
+            help()
+        elseif autocompletedCommand == "other" then
+        
+        elseif autocompletedCommand == "travel" then
+            if #commandTable > 2 then
+                travel(commandTable[2]..commandTable[3])
+            else
+                travel(commandTable[2])
+            end
+        end
+    end
+end
 startup()
+main()

@@ -91,7 +91,7 @@ local function replaceString(str, deliminator)
     
     local completeString = ""
     for i,v in pairs(strList) do
-        completeString = completeString + v
+        completeString = completeString..v
     end
     return completeString
 end

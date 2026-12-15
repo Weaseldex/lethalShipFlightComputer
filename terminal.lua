@@ -131,15 +131,16 @@ scan
 
 local function main()
     while true do
-        local commandInput = read()
-        commandInput = commandInput:lower()
-        local commandTable = strings.split(commandInput," ")
-
-        local autocompletedCommand = completion.choice(commandTable[1],{
+        local possibleCommands = {
             "help",
             "other",
             "travel"
-        })
+        }
+        
+        local commandInput = read(nil, nil, function(text) return completion.choice(text,possibleCommands) end)
+        commandInput = commandInput:lower()
+        local commandTable = strings.split(commandInput," ")
+
 
         if autocompletedCommand == "help" then
             help()
